@@ -1,36 +1,132 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AcademyDesk AI
 
-## Getting Started
+**AI-Powered Student Support, Academy Management, and Complaint Resolution**
 
-First, run the development server:
+AcademyDesk AI is a student and administrator portal that brings common academy activities and student support workflows into one place. Students can track their learning information and raise support requests; administrators can review and manage those requests through a ticket dashboard.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Core features
+
+### Student portal
+
+- Email OTP sign-in with student/admin role selection.
+- Student overview dashboard.
+- Enrolled courses, course details, learning modules, resources, and progress.
+- Class schedule and attendance-related information.
+- Payment records and certificate status.
+- Internship opportunities and academy announcements.
+- Student profile and support request history.
+- AcademyDesk AI Agent for asking questions about academy information and requesting support.
+
+### Admin portal
+
+- Admin dashboard and support ticket queue.
+- Search and filter tickets by status.
+- View ticket priority, category, department, and issue details.
+- Update ticket status, write an admin response, and escalate when needed.
+- Overview counts for total, pending, high-priority, and resolved tickets.
+
+### AI-assisted support workflow
+
+A student describes an issue and the support workflow can classify the category, determine priority, suggest a department, summarize the issue, detect urgency, and draft a response. The application validates structured AI output before using it and includes a deterministic fallback triage result when AI triage is unavailable.
+
+## Technology stack
+
+- **Framework:** Next.js App Router, React, TypeScript
+- **Styling:** Tailwind CSS
+- **Authentication:** Firebase Authentication
+- **Database:** Cloud Firestore
+- **Server-side services:** Firebase Admin SDK and Next.js API routes
+- **AI support triage:** OpenAI Responses API with Zod schema validation
+- **Email verification:** Resend
+- **UI icons:** Lucide React
+
+## Getting started
+
+### Prerequisites
+
+- Node.js and npm
+- A Firebase project with Authentication and Cloud Firestore enabled
+- Firebase Admin service-account credentials
+- A Resend API key for email OTP delivery
+- An OpenAI API key for AI-assisted triage
+
+### 1. Clone and install
+
+```
+git clone https://github.com/laxmanbontha123-ctrl/academy-desk-ai.git
+cd academy-desk-ai
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Configure environment variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Create a local .env.local file in the project root and provide your own Firebase configuration and server credentials:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+NEXT_PUBLIC_FIREBASE_API_KEY=
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=
+NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=
+NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=
+NEXT_PUBLIC_FIREBASE_APP_ID=
 
-## Learn More
+FIREBASE_ADMIN_PROJECT_ID=
+FIREBASE_ADMIN_CLIENT_EMAIL=
+FIREBASE_ADMIN_PRIVATE_KEY=
 
-To learn more about Next.js, take a look at the following resources:
+RESEND_API_KEY=
+RESEND_FROM_EMAIL=
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+OPENAI_API_KEY=
+AI_MODEL=
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The NEXT_PUBLIC_FIREBASE_* values configure the client SDK. Firebase Admin credentials, the Resend API key, and the OpenAI API key must remain server-side. Never commit .env.local or expose private keys in frontend code.
 
-## Deploy on Vercel
+AI triage has a fallback path when the AI service is unavailable; configure the OpenAI key to enable the AI-backed path.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 3. Seed sample data (optional)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+After configuring Firebase Admin credentials, run:
+
+```
+npm run seed
+```
+
+The seed script creates sample academy records in Firestore and marks seeded documents with an isSeed flag. Review the script before running it against a shared or production Firebase project.
+
+### 4. Run locally
+
+```
+npm run dev
+```
+
+Open http://localhost:3000.
+
+### Useful commands
+
+```
+npm run lint
+npm run build
+npm run start
+```
+
+## Security and implementation notes
+
+- Firestore rules distinguish active students from admins and restrict access to user-owned records where applicable.
+- Keep Firebase Admin private keys and all server API keys out of public repositories.
+- Payment information is represented as academy payment records; this project does not provide a live payment gateway.
+- Do not use real student personal information in screenshots, demo data, or public examples.
+
+## Main project areas
+
+- src/app/ — Next.js pages and API routes
+- src/components/student/ — student dashboard sections
+- src/components/admin/ — admin dashboard and ticket management
+- src/lib/ — Firebase clients, authentication, and server-side AI utilities
+- firestore.rules — Firestore access rules
+- scripts/seed.mjs — optional sample-data seeder
+
+---
+
+Built to explore full-stack academy workflows, Firebase security, and AI-assisted student support.
