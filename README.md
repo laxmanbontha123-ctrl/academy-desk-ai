@@ -4,6 +4,14 @@
 
 AcademyDesk AI is a student and administrator portal that brings common academy activities and student support workflows into one place. Students can track their learning information and raise support requests; administrators can review and manage those requests through a ticket dashboard.
 
+**Live application:** [academy-desk-ai.vercel.app](https://academy-desk-ai.vercel.app)
+
+## Application preview
+
+![AcademyDesk AI sign-in page preview](images/academydesk-signin.webp)
+
+The screenshot shows the public sign-in page with student/admin role selection. A verified account is required to access the corresponding workspace.
+
 ## Core features
 
 ### Student portal
@@ -52,7 +60,7 @@ A student describes an issue and the support workflow can classify the category,
 
 ### 1. Clone and install
 
-```
+```bash
 git clone https://github.com/laxmanbontha123-ctrl/academy-desk-ai.git
 cd academy-desk-ai
 npm install
@@ -60,9 +68,9 @@ npm install
 
 ### 2. Configure environment variables
 
-Create a local .env.local file in the project root and provide your own Firebase configuration and server credentials:
+Create a local `.env.local` file in the project root and provide your own Firebase configuration and server credentials:
 
-```
+```env
 NEXT_PUBLIC_FIREBASE_API_KEY=
 NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=
 NEXT_PUBLIC_FIREBASE_PROJECT_ID=
@@ -81,7 +89,7 @@ OPENAI_API_KEY=
 AI_MODEL=
 ```
 
-The NEXT_PUBLIC_FIREBASE_* values configure the client SDK. Firebase Admin credentials, the Resend API key, and the OpenAI API key must remain server-side. Never commit .env.local or expose private keys in frontend code.
+The `NEXT_PUBLIC_FIREBASE_*` values configure the client SDK. Firebase Admin credentials, the Resend API key, and the OpenAI API key must remain server-side. Never commit `.env.local` or expose private keys in frontend code.
 
 AI triage has a fallback path when the AI service is unavailable; configure the OpenAI key to enable the AI-backed path.
 
@@ -89,23 +97,23 @@ AI triage has a fallback path when the AI service is unavailable; configure the 
 
 After configuring Firebase Admin credentials, run:
 
-```
+```bash
 npm run seed
 ```
 
-The seed script creates sample academy records in Firestore and marks seeded documents with an isSeed flag. Review the script before running it against a shared or production Firebase project.
+The seed script creates sample academy records in Firestore and marks seeded documents with an `isSeed` flag. Review the script before running it against a shared or production Firebase project.
 
 ### 4. Run locally
 
-```
+```bash
 npm run dev
 ```
 
-Open http://localhost:3000.
+Open [http://localhost:3000](http://localhost:3000).
 
 ### Useful commands
 
-```
+```bash
 npm run lint
 npm run build
 npm run start
@@ -120,12 +128,12 @@ npm run start
 
 ## Main project areas
 
-- src/app/ — Next.js pages and API routes
-- src/components/student/ — student dashboard sections
-- src/components/admin/ — admin dashboard and ticket management
-- src/lib/ — Firebase clients, authentication, and server-side AI utilities
-- firestore.rules — Firestore access rules
-- scripts/seed.mjs — optional sample-data seeder
+- `src/app/` — Next.js pages and API routes
+- `src/components/student/` — student dashboard sections
+- `src/components/admin/` — admin dashboard and ticket management
+- `src/lib/` — Firebase clients, authentication, and server-side AI utilities
+- `firestore.rules` — Firestore access rules
+- `scripts/seed.mjs` — optional sample-data seeder
 
 ---
 
