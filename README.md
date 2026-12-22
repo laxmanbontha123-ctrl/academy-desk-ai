@@ -8,7 +8,7 @@ AcademyDesk AI is a student and administrator portal that brings common academy 
 
 ## Application preview
 
-![AcademyDesk AI sign-in page preview](images/academydesk-signin.webp)
+The live link opens the public sign-in page. A verified account is required to access a student or admin workspace.
 
 The screenshot shows the public sign-in page with student/admin role selection. A verified account is required to access the corresponding workspace.
 
